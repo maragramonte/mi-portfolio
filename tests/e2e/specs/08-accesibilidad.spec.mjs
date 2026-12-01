@@ -2,7 +2,7 @@
 // que una máquina sabe comprobar, y unas cuantas reglas propias que axe no
 // puede saber —si un enlace externo lleva rel, si el texto alternativo dice
 // algo— pero que se rompen en cuanto se añade una tarjeta sin revisar.
-import { auditar, esperarCondicion, evaluar, irALimpio, media, pulsar, viewport } from '../lib/agente.mjs'
+import { auditar, esperarCondicion, evaluar, irALimpio, media, pulsar, tecla, viewport } from '../lib/agente.mjs'
 import { esCierto, esIgual, estaVacia } from '../lib/comprobar.mjs'
 
 const ESCRITORIO = [1280, 900]
@@ -78,6 +78,25 @@ export default {
 
       auditarPagina('axe no encuentra incumplimientos con el menú móvil abierto')
       viewport(...ESCRITORIO)
+    },
+
+    'el primer Tab muestra «Saltar al contenido» y lleva al contenido'({ url }) {
+      irALimpio(url())
+
+      tecla('Tab')
+      const enlace = evaluar(`(() => {
+        const el = document.activeElement
+        const caja = el.getBoundingClientRect()
+        return { clase: el.className, texto: el.innerText.trim(), visible: caja.top >= 0 && caja.bottom <= innerHeight }
+      })()`)
+
+      esIgual(enlace.clase, 'saltar', 'el primer elemento con foco es el enlace de saltar')
+      esIgual(enlace.texto, 'Saltar al contenido', 'el enlace dice adónde lleva')
+      esCierto(enlace.visible, 'con el foco encima, el enlace se ve en pantalla')
+
+      tecla('Enter')
+      esperarCondicion(`document.activeElement?.id === 'contenido'`)
+      esIgual(evaluar(`document.activeElement.tagName`), 'MAIN', 'el foco pasa al contenido principal')
     },
 
     'todas las imágenes dicen algo en su texto alternativo'({ url }) {

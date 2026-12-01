@@ -1,5 +1,6 @@
 import { useIdioma } from '../i18n.js'
 import { grupos, nombreDe, proyectosPorTecnologia } from '../data/tecnologias.js'
+import Capacidades from './Capacidades.jsx'
 
 // Sección de tecnologías. Las que tienen un proyecto detrás son pulsables y
 // filtran la lista de proyectos; las que todavía no, se pintan como texto y no
@@ -11,6 +12,14 @@ export default function Technologies({ tecnologiaActiva, onElegirTecnologia }) {
     <section id="tecnologias" className="section">
       <div className="container">
         <h2>{t.tech.titulo}</h2>
+
+        {/* Primero para qué uso las tecnologías y luego la lista: la lista
+            sola dice qué conozco, pero no qué sé hacer con ello. */}
+        <Capacidades
+          tecnologiaActiva={tecnologiaActiva}
+          onQuitarFiltro={() => onElegirTecnologia(null)}
+        />
+
         <p className="tech-pista">{t.tech.pista}</p>
 
         {grupos.map((grupo) => (

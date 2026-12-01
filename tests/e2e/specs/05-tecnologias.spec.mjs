@@ -181,6 +181,48 @@ export default {
       esCierto(top < 120, 'la sección de proyectos queda a la vista tras filtrar', `top = ${top}px`)
     },
 
+    // Los enlaces de «Qué hago» apuntan a tarjetas que el filtro puede haber
+    // quitado. Sin limpiar el filtro antes, el enlace no llevaría a ninguna parte.
+    'un enlace de «Qué hago» lleva a su tarjeta aunque haya filtro'({ url }) {
+      irALimpio(url())
+      const destino = 'proyecto-farmacia-agramonte'
+
+      // Kotlin solo está en los proyectos de clase: la farmacia desaparece.
+      elegirChip('Kotlin')
+      esperarFiltro('Kotlin')
+      esIgual(
+        evaluar(`!!document.getElementById('${destino}')`),
+        false,
+        'con el filtro puesto, la tarjeta de la farmacia no está',
+      )
+
+      pulsar(`.capacidad__pruebas a[href="#${destino}"]`)
+      esperarCondicion(`!document.querySelector('.filtro')`)
+      esperarCondicion(`!!document.getElementById('${destino}')`)
+      esperarCondicion(`Math.abs(document.getElementById('${destino}').getBoundingClientRect().top) < 120`)
+
+      const top = evaluar(`Math.round(document.getElementById('${destino}').getBoundingClientRect().top)`)
+      esCierto(top < 120, 'la tarjeta queda arriba de la pantalla', `top = ${top}px`)
+    },
+
+    'cada enlace de «Qué hago» apunta a algo que existe, en los dos idiomas'({ url }) {
+      for (const [ruta, idioma] of [['', 'es'], ['en/', 'en']]) {
+        irALimpio(url(ruta))
+        const r = evaluar(`(() => {
+          const enlaces = Array.from(document.querySelectorAll('.capacidad__pruebas a'))
+          return {
+            total: enlaces.length,
+            rotos: enlaces
+              .filter((a) => !document.getElementById(a.hash.slice(1)))
+              .map((a) => a.hash),
+          }
+        })()`)
+
+        esMayorQue(r.total, 0, `en ${idioma} hay enlaces de prueba`)
+        estaVacia(r.rotos, `en ${idioma} ningún enlace de «Qué hago» lleva a un ancla que no existe`, (h) => h)
+      }
+    },
+
     '"Ver todos" deshace el filtro'({ url }) {
       irALimpio(url())
       const todos = rejilla()

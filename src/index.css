@@ -72,8 +72,10 @@ a {
   padding: 0 1.5rem;
 }
 
-/* Desfase para que la barra fija no tape el inicio de cada sección */
+/* Desfase para que la barra fija no tape el inicio de cada sección. Las
+   tarjetas también lo necesitan: los enlaces de «Qué hago» llevan a ellas. */
 .section,
+.card,
 #top {
   scroll-margin-top: 70px;
 }
@@ -362,6 +364,55 @@ a {
   color: var(--accent-strong);
 }
 
+/* ---------- Qué hago (encima de los chips de tecnologías) ---------- */
+/* Una debajo de otra a cualquier ancho: en tres columnas, la columna de
+   contenido (unos 670 px) dejaba cada frase en tres palabras por línea. */
+.capacidades {
+  list-style: none;
+  margin: 0 0 2.4rem;
+  padding: 0;
+  display: grid;
+  gap: 1rem;
+}
+
+.capacidad {
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-top: 2px solid var(--accent);
+  border-radius: 10px;
+  padding: 1rem 1.1rem;
+}
+
+.capacidad__titulo {
+  margin: 0 0 0.4rem;
+  font-size: 1rem;
+}
+
+.capacidad__texto {
+  margin: 0 0 0.9rem;
+  color: var(--text-dim);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  flex: 1;
+}
+
+.capacidad__pruebas {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--text-dim);
+}
+
+.capacidad__pruebas a {
+  color: var(--accent-strong);
+  font-weight: 600;
+}
+
+.capacidad__pruebas a:hover {
+  text-decoration: underline;
+}
+
 /* ---------- Projects grid ---------- */
 .projects-grid {
   display: grid;
@@ -373,6 +424,25 @@ a {
 @media (min-width: 876px) {
   .projects-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* El proyecto destacado ocupa la fila entera. Con cinco tarjetas queda uno
+     arriba y dos filas de dos debajo, sin huecos. La captura se recorta más
+     baja para que la tarjeta no se coma la primera pantalla. */
+  .card--destacado {
+    grid-column: 1 / -1;
+  }
+
+  .card--destacado .card__img {
+    aspect-ratio: 2 / 1;
+  }
+
+  .card--destacado .card__body {
+    padding: 1.4rem 1.5rem;
+  }
+
+  .card--destacado .card__body h3 {
+    font-size: 1.35rem;
   }
 }
 
@@ -803,4 +873,30 @@ footer {
   border-radius: 999px;
   padding: 0.12rem 0.55rem;
   white-space: nowrap;
+}
+
+/* ---------- Saltar al contenido ---------- */
+/* Fuera de la vista hasta que recibe el foco; entonces baja a la esquina. */
+.saltar {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 300;
+  padding: 0.55rem 1rem;
+  border-radius: 8px;
+  background: var(--bg-card);
+  color: var(--text);
+  border: 2px solid var(--accent);
+  font-weight: 600;
+  transform: translateY(-200%);
+}
+
+.saltar:focus {
+  transform: none;
+}
+
+/* El foco llega a main solo para que el siguiente Tab siga desde ahí; el
+   contorno alrededor de toda la página no le dice nada a nadie. */
+#contenido:focus {
+  outline: none;
 }

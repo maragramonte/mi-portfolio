@@ -20,7 +20,7 @@ npm run preview  # previsualizar la build de producción
 
 ```bash
 npm run test:e2e:preparar   # una sola vez: descarga el Chrome de pruebas
-npm run test:e2e            # 59 pruebas de extremo a extremo sobre la build
+npm run test:e2e            # 63 pruebas de extremo a extremo sobre la build
 ```
 
 Conducen un Chrome de verdad sobre el resultado de `vite build` y comprueban el
@@ -55,6 +55,7 @@ src/
 ├── hooks/useNavegacion.js  # sección activa del menú y progreso de lectura
 ├── hooks/useTema.js        # tema activo, compartido por todas las páginas
 ├── data/proyectos.js       # datos de los proyectos
+├── data/capacidades.js     # «Qué hago»: tres frases, cada una con su prueba
 ├── data/casos/             # textos de cada página de caso, en los dos idiomas
 ├── data/experiencia.js     # puestos de la sección Experiencia
 ├── data/contacto.js        # canales de contacto (columna lateral + sección)
@@ -72,6 +73,14 @@ de `src/config.js`; los botones aparecen solos.
 `enlace` (demo), `repo` (código), `decisiones` e `imagen` son opcionales; si no
 hay imagen, la tarjeta muestra una portada con las iniciales del proyecto. El
 `titulo` puede ser una cadena o `{ es, en }` cuando haya que traducirlo.
+
+**El proyecto destacado:** el que lleva `destacado: true` en `proyectos.js`
+ocupa toda la fila de la rejilla. Solo uno.
+
+**«Qué hago»:** las tres frases de encima de Tecnologías están en
+`src/data/capacidades.js`. Cada una enlaza a la tarjeta del proyecto que la
+demuestra por su `id`, así que si cambia el `id` de un proyecto hay que
+cambiarlo también ahí (las pruebas avisan si un enlace se queda colgando).
 
 **El enlace de decisiones** es el tercero de la tarjeta y apunta al documento
 donde explico las decisiones técnicas del proyecto (en Dr. Agramonte,

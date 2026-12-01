@@ -78,6 +78,26 @@ export default {
       )
     },
 
+    // Lo primero que ve quien entra es el proyecto destacado a lo ancho. Si un
+    // cambio en la rejilla lo devuelve a media columna, deja de destacar.
+    'el proyecto destacado ocupa la fila entera en escritorio'() {
+      const r = evaluar(`(() => {
+        const rejilla = document.querySelector('.projects-grid')
+        const destacadas = Array.from(rejilla.querySelectorAll('.card--destacado'))
+        const primera = rejilla.querySelector('.card')
+        return {
+          destacadas: destacadas.length,
+          esLaPrimera: destacadas[0] === primera,
+          ancho: Math.round(destacadas[0]?.getBoundingClientRect().width ?? 0),
+          anchoRejilla: Math.round(rejilla.getBoundingClientRect().width),
+        }
+      })()`)
+
+      esIgual(r.destacadas, 1, 'hay un solo proyecto destacado')
+      esIgual(r.esLaPrimera, true, 'el destacado es la primera tarjeta')
+      esIgual(r.ancho, r.anchoRejilla, 'la tarjeta destacada mide lo mismo que la rejilla')
+    },
+
     // El perfil de GitHub manda aquí a quien quiere el CV: si el botón
     // desaparece, ese enlace lleva a una sección sin forma de pedirlo.
     'el botón «Pedir mi CV» abre el formulario de Google en otra pestaña'() {

@@ -20,6 +20,8 @@ function iniciales(titulo) {
 }
 
 export default function ProjectCard({
+  id,
+  destacado,
   titulo,
   descripcion,
   focoTecnico,
@@ -54,7 +56,7 @@ export default function ProjectCard({
   const visibles = abierto ? tecnologias : tecnologias?.slice(0, VISIBLES)
 
   return (
-    <article className="card">
+    <article id={id} className={destacado ? 'card card--destacado' : 'card'}>
       {imagen ? (
         <img
           className="card__img"

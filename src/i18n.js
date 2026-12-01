@@ -17,6 +17,7 @@ export const traducciones = {
     },
     nav: {
       principal: 'Navegación principal',
+      saltar: 'Saltar al contenido',
       progreso: 'Progreso de lectura',
       abrirMenu: 'Abrir menú',
       cerrarMenu: 'Cerrar menú',
@@ -56,6 +57,7 @@ export const traducciones = {
     tech: {
       titulo: 'Tecnologías',
       pista: 'Las marcadas tienen un proyecto detrás. Pulsa una para verlo.',
+      loVesEn: 'Lo ves en:',
     },
     projects: {
       titulo: 'Proyectos',
@@ -102,6 +104,7 @@ export const traducciones = {
     },
     nav: {
       principal: 'Main navigation',
+      saltar: 'Skip to content',
       progreso: 'Reading progress',
       abrirMenu: 'Open menu',
       cerrarMenu: 'Close menu',
@@ -141,6 +144,7 @@ export const traducciones = {
     tech: {
       titulo: 'Technologies',
       pista: 'The marked ones have a project behind them. Tap one to see it.',
+      loVesEn: 'See it in:',
     },
     projects: {
       titulo: 'Projects',
