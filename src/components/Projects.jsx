@@ -1,14 +1,7 @@
-import { proyectos } from '../data/proyectos.js'
+import { anclaDe, proyectos, tituloDe } from '../data/proyectos.js'
 import { nombreDe, usaTecnologia } from '../data/tecnologias.js'
 import ProjectCard from './ProjectCard.jsx'
 import { useIdioma } from '../i18n.js'
-
-// El título de un proyecto es una cadena cuando no hay nada que traducir (los
-// nombres propios: "Farmacia Agramonte" se llama igual en inglés) y { es, en }
-// cuando sí. El español hace de clave de React, porque existe siempre y no
-// cambia al cambiar de idioma: así el botón de idioma no rehace las tarjetas.
-const tituloDe = (proyecto, idioma) =>
-  typeof proyecto.titulo === 'string' ? proyecto.titulo : proyecto.titulo[idioma]
 
 // Las páginas de caso tienen una versión por idioma, y la inglesa cuelga de en/.
 const rutaDelCaso = (caso, idioma) =>
@@ -46,7 +39,9 @@ export default function Projects({ tecnologiaActiva, onQuitarFiltro }) {
         <div className="projects-grid">
           {visibles.map((proyecto) => (
             <ProjectCard
-              key={tituloDe(proyecto, 'es')}
+              key={proyecto.id}
+              id={anclaDe(proyecto.id)}
+              destacado={proyecto.destacado}
               titulo={tituloDe(proyecto, idioma)}
               descripcion={proyecto.descripcion[idioma]}
               focoTecnico={proyecto.focoTecnico[idioma]}

@@ -4,6 +4,8 @@
 // El diseño de la tarjeta se genera solo a partir de esta información.
 //
 // Campos de cada proyecto:
+//   id            obligatorio. Ancla de la tarjeta (#proyecto-<id>): la usan
+//                 los enlaces de «Qué hago» para llevar a la prueba.
 //   titulo        obligatorio. Una cadena, o { es, en } cuando hay que
 //                 traducirlo: los nombres propios no se traducen, "Este
 //                 portfolio" sí.
@@ -28,6 +30,8 @@
 //   estado        opcional, { es, en }. Distintivo para proyectos vivos ("En
 //                 desarrollo"). Decirlo tú misma juega a favor: el visitante
 //                 entiende que lo que ve es una versión en marcha, no algo a medias.
+//   destacado     opcional, true. La tarjeta ocupa toda la fila. Solo uno: si
+//                 todo destaca, nada destaca.
 //
 // El orden importa: el primero es el que más se mira, así que va el proyecto
 // con más peso técnico.
@@ -37,7 +41,10 @@
 
 export const proyectos = [
   {
+    id: "dr-agramonte",
     titulo: "Web Dr. Agramonte",
+    // A lo ancho: es el proyecto con más detrás y el que tiene página de caso.
+    destacado: true,
     // Sin «En desarrollo»: es el TFC entregado, con 138 pruebas y CI. La
     // etiqueta queda para los proyectos que de verdad están a medias.
     descripcion: {
@@ -78,6 +85,7 @@ export const proyectos = [
   {
     // Segunda a propósito: es el otro proyecto de backend en Java, y el único
     // que se puede probar en vivo contra la API desde la propia demo.
+    id: "photo-palette",
     titulo: "Photo Palette",
     estado: { es: "En desarrollo", en: "Work in progress" },
     descripcion: {
@@ -114,6 +122,7 @@ export const proyectos = [
   {
     // «Farmacia» en castellano e inglés y «Farmàcia» en catalán, como en la propia
     // web desde su PR #17. Este portfolio solo tiene castellano e inglés.
+    id: "farmacia-agramonte",
     titulo: "Farmacia Agramonte",
     descripcion: {
       es: "Web en tres idiomas para una farmacia de barrio en El Born, Barcelona. Enseña lo que hay en el mostrador, deja apuntar un encargo en una cesta y lo manda por WhatsApp; en la web no se cobra.",
@@ -150,6 +159,7 @@ export const proyectos = [
     // El repositorio tiene un README por proyecto; la tarjeta cuenta el mejor y
     // enlaza el resto. Sus tecnologías siguen aquí para que el filtro por
     // «Hilos» o «Android» encuentre esta tarjeta.
+    id: "proyectos-dam",
     titulo: { es: "Proyectos de clase (DAM)", en: "Coursework projects (DAM)" },
     descripcion: {
       es: "Cuatro proyectos del ciclo: Task Manager, una app Android de tareas con Kotlin y SQLite, y tres simulaciones de concurrencia en Java: The WC Sequence, su segunda versión con turnos por género y la Cena de los Filósofos.",
@@ -177,14 +187,15 @@ export const proyectos = [
     // La web que el visitante tiene delante. Va última a propósito: pesa menos
     // que las dos de arriba, pero es la única que se puede abrir por dentro en
     // el mismo momento en que se lee la tarjeta.
+    id: "portfolio",
     titulo: { es: "Este portfolio", en: "This portfolio" },
     descripcion: {
       es: "Este portfolio, construido con React y Vite sin librerías de interfaz. Centraliza los textos de ambos idiomas y usa variables CSS para los temas de día y noche.",
       en: "This portfolio, built with React and Vite without a UI library. Text for both languages lives in one file, and CSS variables power its day and night themes.",
     },
     focoTecnico: {
-      es: "Cada idioma tiene su propio HTML para que funcionen las previsualizaciones al compartir. 59 pruebas de extremo a extremo en un Chrome real deciden si se publica.",
-      en: "Each language has its own HTML entry so shared link previews work without JavaScript. 59 end-to-end tests in a real Chrome decide whether it ships.",
+      es: "Cada idioma tiene su propio HTML para que funcionen las previsualizaciones al compartir. 63 pruebas de extremo a extremo en un Chrome real deciden si se publica.",
+      en: "Each language has its own HTML entry so shared link previews work without JavaScript. 63 end-to-end tests in a real Chrome decide whether it ships.",
     },
     // Sin enlace de demo: la demo es esta misma página. La captura es del tema
     // de noche, con la luna de la columna izquierda: quien la mira casi siempre
@@ -201,3 +212,21 @@ export const proyectos = [
     },
   },
 ]
+
+// El título de un proyecto es una cadena cuando no hay nada que traducir (los
+// nombres propios: "Farmacia Agramonte" se llama igual en inglés) y { es, en }
+// cuando sí. Vive aquí porque lo usan la rejilla y los enlaces de «Qué hago».
+export const tituloDe = (proyecto, idioma) =>
+  typeof proyecto.titulo === "string" ? proyecto.titulo : proyecto.titulo[idioma]
+
+// Ancla de la tarjeta de un proyecto. Con prefijo para que un id como
+// "portfolio" no choque con nada más de la página.
+export const anclaDe = (id) => `proyecto-${id}`
+
+// Busca un proyecto por su id. Falla en voz alta si no existe: un enlace a una
+// tarjeta que no está es un error de datos, no algo que esconder.
+export function proyectoPorId(id) {
+  const proyecto = proyectos.find((p) => p.id === id)
+  if (!proyecto) throw new Error(`No hay ningún proyecto con id "${id}"`)
+  return proyecto
+}

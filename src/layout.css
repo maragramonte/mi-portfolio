@@ -433,6 +433,7 @@
 
   /* Sin barra fija arriba, las anclas no necesitan tanto desfase */
   .section,
+  .card,
   #top {
     scroll-margin-top: 1.5rem;
   }

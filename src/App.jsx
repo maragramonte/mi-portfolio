@@ -63,6 +63,10 @@ export default function App() {
 
   return (
     <IdiomaContext.Provider value={{ idioma, t, cambiarIdioma }}>
+      {/* Lo primero que encuentra el tabulador. Sin él, quien navega con
+          teclado tiene que pasar por todo el menú lateral cada vez que entra. */}
+      <a className="saltar" href="#contenido">{t.nav.saltar}</a>
+
       {/* Barra de progreso de lectura, pegada al borde superior de la ventana */}
       <div
         className="progreso"
@@ -114,7 +118,9 @@ export default function App() {
           {/* Los proyectos van primero: son lo que más dice de mí y lo primero que
               busca quien llega desde una oferta. Antes, la primera pantalla era el
               texto de «Sobre mí» y las capturas quedaban tres secciones más abajo. */}
-          <main>
+          {/* tabIndex -1: el ancla del enlace de saltar mueve la vista y, con
+              esto, también el foco, para que el siguiente Tab siga desde aquí. */}
+          <main id="contenido" tabIndex={-1}>
             <Projects
               tecnologiaActiva={tecnologiaActiva}
               onQuitarFiltro={() => setTecnologiaActiva(null)}
