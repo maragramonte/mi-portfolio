@@ -446,6 +446,32 @@ a {
   }
 }
 
+/* Con la columna de contenido ya a su ancho máximo, el destacado se pone en
+   horizontal: captura a la izquierda y texto a la derecha. Apilado, la
+   captura llenaba la primera pantalla y el reto técnico quedaba debajo. */
+@media (min-width: 1110px) {
+  /* Doble clase: .card, que va más abajo en el fichero, pone display: flex. */
+  .card.card--destacado {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  }
+
+  /* La captura toma la altura del texto y se recorta desde arriba a la
+     izquierda. Para que en esta columna se vea entera hace falta una captura
+     más vertical. */
+  .card--destacado .card__img {
+    height: 100%;
+    aspect-ratio: auto;
+    object-position: left top;
+    border-bottom: 0;
+    border-right: 1px solid var(--border);
+  }
+
+  .card--destacado .card__body {
+    padding: 1.3rem 1.4rem;
+  }
+}
+
 .card {
   display: flex;
   flex-direction: column;
