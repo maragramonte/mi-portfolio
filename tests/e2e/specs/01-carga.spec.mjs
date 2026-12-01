@@ -1,7 +1,7 @@
 // Lo que tiene que ser cierto nada más abrir la página. Si algo de aquí falla,
 // el resto de la suite no dice nada útil.
 import { abrir, erroresDePagina, esperarAplicacion, esperarCarga, evaluar, limpiarAlmacenamiento, mensajesDeConsola, olvidarPeticiones, peticiones, recargar } from '../lib/agente.mjs'
-import { contiene, esIgual, esMayorQue, estaVacia } from '../lib/comprobar.mjs'
+import { contiene, esCierto, esIgual, esMayorQue, estaVacia } from '../lib/comprobar.mjs'
 
 export default {
   titulo: 'Carga y salud de la página',
@@ -96,6 +96,24 @@ export default {
       esIgual(r.destacadas, 1, 'hay un solo proyecto destacado')
       esIgual(r.esLaPrimera, true, 'el destacado es la primera tarjeta')
       esIgual(r.ancho, r.anchoRejilla, 'la tarjeta destacada mide lo mismo que la rejilla')
+    },
+
+    // A 1280 px la tarjeta destacada va en horizontal para que el reto técnico
+    // entre en la primera pantalla. Si vuelve a apilarse, se va debajo.
+    'el reto técnico del destacado se ve sin bajar en escritorio'() {
+      const r = evaluar(`(() => {
+        const d = document.querySelector('.card--destacado')
+        const img = d.querySelector('.card__img').getBoundingClientRect()
+        const cuerpo = d.querySelector('.card__body').getBoundingClientRect()
+        const foco = d.querySelector('.card__foco').getBoundingClientRect()
+        return {
+          enHorizontal: img.right <= cuerpo.left + 1,
+          focoAbajo: Math.round(foco.bottom - d.getBoundingClientRect().top),
+        }
+      })()`)
+
+      esIgual(r.enHorizontal, true, 'la captura va a la izquierda del texto')
+      esCierto(r.focoAbajo < 450, 'el reto técnico acaba en los primeros 450 px de la tarjeta', `acaba a ${r.focoAbajo}px`)
     },
 
     // El perfil de GitHub manda aquí a quien quiere el CV: si el botón
