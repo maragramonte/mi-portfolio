@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { guardarPreferencia, leerPreferencia } from '../utils/storage.js'
 
 // Los dos temas de la web. Esta lista va a la par con TEMAS del script de
 // cabecera de cada HTML, que elige el tema antes de pintar.
@@ -8,14 +9,11 @@ export const TEMAS = ['dia', 'noche']
 const COLOR_DE_BARRA = { dia: '#f3f7fa', noche: '#0a0e1f' }
 
 function temaInicial() {
-  try {
-    const guardado = localStorage.getItem('tema')
-    if (TEMAS.includes(guardado)) return guardado
-  } catch {
-    // Si el navegador bloquea localStorage, se usa el tema elegido en el HTML.
-  }
+  const guardado = leerPreferencia('tema')
+  if (TEMAS.includes(guardado)) return guardado
 
-  // El HTML ya elige el tema del sistema antes de pintar la página.
+  // Sin tema guardado, o con el almacenamiento bloqueado, manda el del HTML,
+  // que ya elige el tema del sistema antes de pintar la página.
   const inicial = document.documentElement.dataset.theme
   return TEMAS.includes(inicial) ? inicial : 'noche'
 }
@@ -27,11 +25,7 @@ export function useTema() {
 
   useEffect(() => {
     document.documentElement.dataset.theme = tema
-    try {
-      localStorage.setItem('tema', tema)
-    } catch {
-      // El tema sigue activo aunque el navegador no permita guardarlo.
-    }
+    guardarPreferencia('tema', tema)
     document.querySelector('meta[name="theme-color"]')?.setAttribute('content', COLOR_DE_BARRA[tema])
   }, [tema])
 

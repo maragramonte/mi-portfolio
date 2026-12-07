@@ -9,6 +9,7 @@ import { IDIOMAS, IdiomaContext, traducciones } from './i18n.js'
 import { cvUrls } from './config.js'
 import { useProgresoLectura } from './hooks/useNavegacion.js'
 import { TEMAS, useTema } from './hooks/useTema.js'
+import { guardarPreferencia, leerPreferencia } from './utils/storage.js'
 
 export default function App() {
   const [tema, setTema] = useTema()
@@ -24,7 +25,7 @@ export default function App() {
     const fijado = document.documentElement.dataset.idiomaFijo
     if (IDIOMAS.includes(fijado)) return fijado
 
-    const guardado = localStorage.getItem('idioma')
+    const guardado = leerPreferencia('idioma')
     return IDIOMAS.includes(guardado) ? guardado : 'es'
   })
 
@@ -43,7 +44,7 @@ export default function App() {
   // hay que reescribirlos aquí para que acompañen al cambio de idioma.
   useEffect(() => {
     document.documentElement.lang = idioma
-    localStorage.setItem('idioma', idioma)
+    guardarPreferencia('idioma', idioma)
 
     document.title = t.meta.titulo
     document
