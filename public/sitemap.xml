@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Si se añade una página a vite.config.js (rollupOptions.input), va aquí también. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://maragramonte.com/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://maragramonte.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://maragramonte.com/en/"/>
+  </url>
+  <url>
+    <loc>https://maragramonte.com/en/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://maragramonte.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://maragramonte.com/en/"/>
+  </url>
+  <url>
+    <loc>https://maragramonte.com/casos/dr-agramonte/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://maragramonte.com/casos/dr-agramonte/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://maragramonte.com/en/casos/dr-agramonte/"/>
+  </url>
+  <url>
+    <loc>https://maragramonte.com/en/casos/dr-agramonte/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://maragramonte.com/casos/dr-agramonte/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://maragramonte.com/en/casos/dr-agramonte/"/>
+  </url>
+</urlset>
