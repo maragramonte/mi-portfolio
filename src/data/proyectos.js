@@ -45,7 +45,7 @@ export const proyectos = [
     titulo: "Web Dr. Agramonte",
     // A lo ancho: es el proyecto con más detrás y el que tiene página de caso.
     destacado: true,
-    // Sin «En desarrollo»: es el TFC entregado, con 138 pruebas y CI. La
+    // Sin «En desarrollo»: es el TFC entregado, con 140 pruebas y CI. La
     // etiqueta queda para los proyectos que de verdad están a medias.
     descripcion: {
       es: "Aplicación de citas para un internista en Palma, con agendas por centro, reservas sin registro y avisos por correo, Telegram y SMS. La demo usa datos ficticios.",
@@ -55,8 +55,8 @@ export const proyectos = [
     // pruebas. Desde que existe la página de caso, que lo cuenta entero, el
     // reto técnico junta las dos cosas y la tarjeta se queda en una.
     focoTecnico: {
-      es: "Dos pacientes no pueden llevarse la misma hora: bloqueo pesimista en PostgreSQL y una prueba con dos hilos que exige un 201 y un 409. 138 pruebas en el backend y 47 E2E.",
-      en: "Two patients can't get the same time slot: pessimistic locking in PostgreSQL and a two-thread test that expects one 201 and one 409. 138 backend tests and 47 E2E tests.",
+      es: "Dos pacientes no pueden llevarse la misma hora: bloqueo pesimista en PostgreSQL y una prueba con dos hilos que exige un 201 y un 409. 140 pruebas en el backend y 47 E2E.",
+      en: "Two patients can't get the same time slot: pessimistic locking in PostgreSQL and a two-thread test that expects one 201 and one 409. 140 backend tests and 47 E2E tests.",
     },
     imagen: `${import.meta.env.BASE_URL}img/dr-agramonte.jpg`,
     imagenAlt: {
@@ -93,8 +93,8 @@ export const proyectos = [
       en: "API that turns a photo into a web-ready color palette: HEX, RGB, share of the image and a copy-ready :root block. Photos are analyzed in memory and never stored.",
     },
     focoTecnico: {
-      es: "K-means escrito a mano con semilla fija y un modo «vivos» que ordena por saturación. Límites por IP y por análisis simultáneo, 98 pruebas y un 97 % de cobertura de líneas.",
-      en: "Hand-written k-means with a fixed seed and a «vivos» mode that ranks colors by saturation. Per-IP and concurrent-analysis limits, 98 tests and 97% line coverage.",
+      es: "K-means escrito a mano con semilla fija y un modo «vivos» que ordena por saturación. Límites por IP y por análisis simultáneo, 99 pruebas y un 97 % de cobertura de líneas en el código de la API.",
+      en: "Hand-written k-means with a fixed seed and a «vivos» mode that ranks colors by saturation. Per-IP and concurrent-analysis limits, 99 tests and 97% line coverage on the API code.",
     },
     imagen: `${import.meta.env.BASE_URL}img/photo-palette.jpg`,
     imagenAlt: {
@@ -129,7 +129,7 @@ export const proyectos = [
       en: "Three-language website for a neighborhood pharmacy in El Born, Barcelona. It shows what's on the counter, lets you build an order in a basket and sends it over WhatsApp; the site takes no payment.",
     },
     focoTecnico: {
-      es: "Un script de Python genera 143 de sus 154 páginas a partir de dos JSON, y el catálogo se importa desde el CSV del programa de gestión. Sin medicamentos ni precios. 218 tests de pytest vigilan el catálogo, los enlaces y el importador.",
+      es: "Un script de Python genera 143 de sus 154 páginas a partir de dos JSON, y el catálogo se importa desde el CSV del programa de gestión. Sin medicamentos ni precios. 218 pruebas de pytest vigilan el catálogo, los enlaces y el importador.",
       en: "A Python script generates 143 of its 154 pages from two JSON files, and the catalog is imported from the management software's CSV. No medicines or prices. 218 pytest tests guard the catalog, the links and the importer.",
     },
     estado: { es: "En desarrollo", en: "Work in progress" },
